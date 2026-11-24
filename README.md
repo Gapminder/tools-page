@@ -27,8 +27,8 @@ window.VIZABI_CONFIG = {
 
 For your own site, set `site` to its identifier and provide either:
 
-- Individual files under `src/config/SITE/`. Use [src/config/gapminder/](src/config/gapminder/) as an example: `toolset.json` selects charts, `datasources.json` points to the data, and the chart-specific JavaScript files set chart defaults. Shared defaults such as theme and locales come from [src/properties.json](src/properties.json). Put a variant's files in `src/config/SITE--SLUG/`.
-- A published configuration snapshot at `src/config/SITE/fallback.json` for home or `src/config/SITE--SLUG/fallback.json` for a variant. See the [snapshot export instructions](https://github.com/vizabi/deploy#installation-specific-local-fallback). A snapshot must match the selected site and slug.
+- Individual files under `src/config/SITE/`. Use [src/config/gapminder/](src/config/gapminder/) as an example: `toolset.json` selects charts, `datasources.json` points to the data, and the chart-specific JavaScript files set chart defaults. Shared defaults such as theme and locales come from [src/config/properties.json](src/config/properties.json). Put a variant's files in `src/config/SITE--SLUG/`.
+- A published configuration snapshot at `src/config/SITE/fallback.json` for home or `src/config/SITE--SLUG/fallback.json` for a variant. See the [snapshot export instructions](#export-a-local-configuration-snapshot). A snapshot must match the selected site and slug.
 
 Run `npm start` to preview, or [build and publish the static files](#build-and-host-the-standalone-site). Local configuration can still point to external data and assets. Supabase sign-in is unavailable when its connection is disabled.
 
@@ -83,7 +83,7 @@ For a subpath such as `/tools/`, map that prefix to the published files and make
 
 ## Run in Docker with Verkstad
 
-Follow the [Docker setup in vizabi/deploy](https://github.com/vizabi/deploy#local-setup) for the Compose files, build and startup commands, and per-installation settings. The package runs tools-page and Verkstad as separate services and connects them to an external Supabase and the data servers configured in its CMS. It sets the base path and variant routing at container startup, and can mount per-installation fallback snapshots.
+Follow the [Docker setup in vizabi/deploy](https://github.com/vizabi/deploy) for the Compose files, build and startup commands, and per-installation settings. The package runs tools-page and Verkstad as separate services and connects them to an external Supabase and the data servers configured in its CMS. It sets the base path and variant routing at container startup, and can mount per-installation fallback snapshots.
 
 ## How deployment configuration works
 
@@ -91,3 +91,21 @@ Follow the [Docker setup in vizabi/deploy](https://github.com/vizabi/deploy#loca
 - The [CMS loader](src/app/core/cms.js) keeps the existing local JSON and JavaScript configuration path and adds support for published snapshots.
 - [Asset path helpers](src/app/core/utilsForAssetPaths.js) resolve paths against the site's base and identify the first segment after it as the variant.
 - The [OAuth callback](src/auth/index.html) is included in the build, uses the same Supabase settings as the app, and resolves under the configured base by default. Admin links use the configured Verkstad URL.
+
+## Publish a container with GitHub Actions
+
+This repo owns its [Dockerfile](Dockerfile) and [release workflow](.github/workflows/publish-image.yml). The image is `ghcr.io/gapminder/tools-page`.
+
+After committing a version bump in `package.json`, push a matching Git tag such as `v3.1.1`. GitHub Actions builds and checks AMD64 and ARM64 images and publishes the version and `latest` tags. You can also run **Actions → Publish container → Run workflow** on a committed branch. Your Mac needs neither Docker nor registry credentials.
+
+An existing version is skipped without moving `latest`. Deployment remains a separate choice: select a version or the digest from the workflow summary in Dokploy, preserving its existing environment and volumes. For first-time organization setup, see the [publishing guide](docs/PUBLISHING.md).
+
+## Export a local configuration snapshot
+
+With Node.js 22+ installed, set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in your environment (or a local ignored `.env`), then run from this repo:
+
+```sh
+npm run export:fallback -- --site YOUR_SITE --slugs __home__,YOUR_SLUG --locales en --output ./instances/YOUR_SITE/config
+```
+
+Export only slugs that exist; use `--slugs __home__` for just the home page. Omit `--locales` to export the page's configured locales. The exporter reads only public CMS configuration, including chart settings and translations. It does not export accounts, datasets, or uploaded Storage files. Publish the resulting `SITE[--SLUG]/fallback.json` folders under the site's `config/`, or use the [installation fallback mount](https://github.com/vizabi/deploy#installation-specific-local-fallback) for Docker.

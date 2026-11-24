@@ -42,3 +42,7 @@ src/assets/*.css
 logs
 
 src/data/*
+# Local deployment settings and published configuration snapshots
+.env
+.env.*
+instances/
