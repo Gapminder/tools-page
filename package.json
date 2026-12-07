@@ -1,6 +1,6 @@
 {
   "name": "tools-page",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "Tools-page",
   "main": "index.js",
   "type": "module",
@@ -59,7 +59,7 @@
     "@vizabi/reader-ddfcsv": "4.6.3",
     "@vizabi/reader-ddfservice": "^3.0.0",
     "@vizabi/reader-excel": "^1.0.0",
-    "@vizabi/shared-components": "1.60.1",
+    "@vizabi/shared-components": "1.60.2",
     "@vizabi/spreadsheet": "4.4.4",
     "d3": "^6.7.0",
     "dom-to-image-more": "^3.7.1",
