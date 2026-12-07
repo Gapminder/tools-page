@@ -48,9 +48,9 @@ export async function saveSlug({pageId, onSave, url, userId = null, slug, lifeti
   const urlWithToken = url + (privateDs.length ? `&t=${token}` : "");
 
   if (!supabaseClient) return false;
-  const { data: linksUpsertData, error } = await supabaseClient
+  const { data: linksInsertData, error } = await supabaseClient
     .from('links')
-    .upsert([
+    .insert([
       { 
         page_id: pageId,
         slug: slug,
@@ -72,7 +72,7 @@ export async function saveSlug({pageId, onSave, url, userId = null, slug, lifeti
       const { data, error } = await supabaseClient
         .from('acl_links')
         .insert(privateDs.map(ds => ({
-          link_id: linksUpsertData[0].id,
+          link_id: linksInsertData[0].id,
           scope: "dataset",
           resource: ds.slug,
           token_hash: hashedToken
