@@ -1,5 +1,5 @@
 import { supabaseClient } from "../auth/supabase.service";
-import { deepExtend } from "./utils";
+import { deepExtend } from "./utils.js";
 
 export default async function PreferentialConfigService({ state, pageId, site, pageSlug, defaultConfigs }) {
   async function isPageEditor() {
@@ -43,9 +43,12 @@ export default async function PreferentialConfigService({ state, pageId, site, p
     async setPreferentialConfig() {
       if (await isPageEditor()) {
         const tool = state.getTool();
-        const essentialFromCMS = defaultConfigs.essential.get(tool) || {};
+        // URL state is a delta from the active preferential (or essential) config.
+        const baseConfig = defaultConfigs.preferential.get(tool)
+          || defaultConfigs.essential.get(tool)
+          || {};
         const { model, ui } = state.getURLI();
-        const newConfig = deepExtend({}, essentialFromCMS, { model, ui });
+        const newConfig = deepExtend({}, baseConfig, { model, ui });
         if (await savePreferentialConfigToCMS({ tool, newConfig })) {
           defaultConfigs.preferential.set(tool, newConfig);
           state.setTool();

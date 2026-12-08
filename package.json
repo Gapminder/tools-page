@@ -1,11 +1,12 @@
 {
   "name": "tools-page",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Tools-page",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "export:fallback": "node scripts/export-fallback.mjs",
+    "test:core": "node --test test/core/*.test.mjs",
     "test:deploy": "node --test test/deploy/*.test.mjs",
     "start": "run-p dev serve",
     "dev": "cross-env NODE_ENV=development rollup -c --watch",
