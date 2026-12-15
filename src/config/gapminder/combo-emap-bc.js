@@ -62,7 +62,7 @@ export const VIZABI_MODEL = {
             }
           },
           "frame": {
-            "value": "2025",
+            "value": "2026",
             "data": {
               "concept": "time"
             }
@@ -121,7 +121,7 @@ export const VIZABI_MODEL = {
       }
     },
     "chart": {
-      "endBeforeForecast": "2025",
+      "endBeforeForecast": "2026",
       "decorations": {
         "enabled": true,
         "xAxisGroups": {

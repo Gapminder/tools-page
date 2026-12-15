@@ -175,7 +175,7 @@ export const VIZABI_MODEL = {
               //   { "is--global": true }
               //] }
               //"geo": { "geo": {"$in": ["asia", "africa", "chn"]}},
-              //"time": {"time": "2025"}
+              //"time": {"time": "2026"}
             }
           }
         },
@@ -255,7 +255,7 @@ export const VIZABI_MODEL = {
             }
           },
           "frame": {
-            "value": "2025",
+            "value": "2026",
             "modelType": "frame",
             "speed": 200,
             "splash": true,
@@ -332,7 +332,7 @@ export const VIZABI_MODEL = {
             }
           },
           "frame": {
-            "value": "2025",
+            "value": "2026",
             "data": {
               "concept": "time"
             }
@@ -382,7 +382,7 @@ export const VIZABI_MODEL = {
       "showForecastOverlay": true,
       "showForecast": false,
       "pauseBeforeForecast": true,
-      "endBeforeForecast": "2025",
+      "endBeforeForecast": "2026",
       "opacityHighlight": 1.0,
       "opacitySelect": 1.0,
       "opacityHighlightDim": 0.1,
