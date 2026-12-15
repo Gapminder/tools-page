@@ -58,7 +58,7 @@ export const VIZABI_MODEL = {
             }
           },
           "frame": {
-            "value": "2025",
+            "value": "2026",
             "data": {
               "concept": "time"
             }

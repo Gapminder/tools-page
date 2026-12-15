@@ -41,7 +41,7 @@ export const VIZABI_MODEL = {
             "data": { "concept": "name" }
           },
           "frame": {
-            "value": "2025",
+            "value": "2026",
             "data": { "concept": "time" }
           },
           "trail": {
@@ -69,7 +69,7 @@ export const VIZABI_MODEL = {
       }
     },
     "chart": {
-      "endBeforeForecast": "2025",
+      "endBeforeForecast": "2026",
       "panWithArrow": false,
       "zoomOnScrolling": false,
       "decorations": {

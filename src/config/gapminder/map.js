@@ -38,7 +38,7 @@ export const VIZABI_MODEL = {
             "data": { "concept": "name" }
           },
           "frame": {
-            "value": "2025",
+            "value": "2026",
             "data": { "concept": "time" }
           }
         }
@@ -63,7 +63,7 @@ export const VIZABI_MODEL = {
       }
     },
     "chart": {
-      "endBeforeForecast": "2025",
+      "endBeforeForecast": "2026",
       "map": {
         "scale": 1.1,
         "rotate": [-11, 0],
