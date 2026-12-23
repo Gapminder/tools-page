@@ -24,7 +24,9 @@ const vendor = (p) => require.resolve(p);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROD = process.env.NODE_ENV === "production";
 const DEV  = process.env.NODE_ENV === "development";
-const BASE = process.env.BASE || (DEV ? '/' : null);
+// Cloudflare Pages sets CF_PAGES=1 and serves each build from the root of its own *.pages.dev host,
+// so a Pages build defaults to BASE=/ (an explicit BASE still wins).
+const BASE = process.env.BASE || (DEV || process.env.CF_PAGES ? '/' : null);
 if (PROD && !BASE) {
   console.error('\x1b[95m%s\x1b[0m', `🛑 STOP! Setting BASE is required for a production build:\n
   • BASE=./ will work in folders but NOT support page slugs
